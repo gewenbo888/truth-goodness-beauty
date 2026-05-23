@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #06050e;
+  --truth: #6a97ff;
+  --good: #f5c451;
+  --beauty: #ff6db0;
+  --aura: #a982ff;
+  --ink: #f7f4ff;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--void);
+  color: var(--ink);
+}
+
+body {
+  background-color: #06050e;
+  background-image:
+    radial-gradient(ellipse 1100px 600px at 8% -6%, rgba(106, 151, 255, 0.16), transparent 60%),
+    radial-gradient(ellipse 940px 560px at 94% 4%, rgba(245, 196, 81, 0.10), transparent 62%),
+    radial-gradient(ellipse 1040px 660px at 50% 120%, rgba(255, 109, 176, 0.12), transparent 60%),
+    radial-gradient(ellipse 760px 760px at 72% 64%, rgba(169, 130, 255, 0.08), transparent 60%);
+  font-family: "Spectral", ui-serif, Georgia, serif;
+  letter-spacing: 0.004em;
+}
+
+::selection { background: rgba(169, 130, 255, 0.42); color: #f7f4ff; }
+
+.display { font-family: "Cormorant Garamond", ui-serif, Georgia, serif; font-weight: 600; letter-spacing: 0.002em; }
+.zh { font-family: "Noto Serif SC", serif; }
+.label-mono {
+  font-family: "Space Mono", ui-monospace, monospace;
+  letter-spacing: 0.24em; text-transform: uppercase; font-size: 0.66rem; color: var(--aura);
+}
+
+/* luminous trinity gradient text — truth → goodness → beauty */
+.trinity-text {
+  background: linear-gradient(100deg, #9cb8ff 0%, #6a97ff 26%, #f5c451 54%, #ff8cc0 80%, #c4a8ff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.glow-truth  { text-shadow: 0 0 26px rgba(106,151,255,0.55), 0 0 70px rgba(106,151,255,0.22); }
+.glow-good   { text-shadow: 0 0 26px rgba(245,196,81,0.5),  0 0 70px rgba(245,196,81,0.2); }
+.glow-beauty { text-shadow: 0 0 26px rgba(255,109,176,0.5), 0 0 70px rgba(255,109,176,0.2); }
+.glow-aura   { text-shadow: 0 0 30px rgba(169,130,255,0.6), 0 0 80px rgba(169,130,255,0.28); }
+
+/* frosted relic panel */
+.panel {
+  background: linear-gradient(160deg, rgba(34, 26, 72, 0.5), rgba(10, 8, 22, 0.9));
+  border: 1px solid rgba(220, 210, 255, 0.10);
+  backdrop-filter: blur(9px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.panel:hover { border-color: rgba(169, 130, 255, 0.4); box-shadow: 0 0 42px -16px rgba(169,130,255,0.7); }
+
+/* gilt-framed sacred panel */
+.relic {
+  background: linear-gradient(165deg, rgba(24, 18, 50, 0.62), rgba(8, 6, 18, 0.92));
+  border: 1px solid rgba(245, 196, 81, 0.14);
+  box-shadow: inset 0 1px 0 rgba(245,196,81,0.06), 0 24px 64px -30px rgba(0,0,0,0.92);
+}
+
+.rule-tri {
+  background: linear-gradient(90deg, transparent, rgba(106,151,255,0.6) 18%, rgba(245,196,81,0.55) 50%, rgba(255,109,176,0.5) 82%, transparent);
+}
+
+/* drifting glow node */
+@keyframes drift {
+  0% { transform: translateY(0) scale(0.9); opacity: 0; }
+  18% { opacity: 0.85; }
+  100% { transform: translateY(-260px) scale(1.25); opacity: 0; }
+}
+.drift { animation: drift linear infinite; }
+
+/* flowing dashed link */
+@keyframes flow { to { stroke-dashoffset: -48; } }
+.flow { stroke-dasharray: 5 8; animation: flow 1.7s linear infinite; }
+
+/* sacred pulse */
+@keyframes pulseGlow { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+.pulse { animation: pulseGlow 2.6s ease-in-out infinite; }
+
+/* slow spin for orbit / mandala glyphs */
+@keyframes spin360 { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin360 42s linear infinite; transform-origin: center; }
+.spin-rev { animation: spin360 64s linear infinite reverse; transform-origin: center; }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.rise-in { animation: riseIn 0.9s cubic-bezier(0.2,0.7,0.2,1) both; }
+.lang-fade { animation: riseIn 0.45s ease both; }
+
+/* breathing aura for the trinity emblem */
+@keyframes breathe { 0%,100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.04); } }
+.breathe { animation: breathe 6s ease-in-out infinite; }
+
+::-webkit-scrollbar { width: 10px; background: #06050e; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #221a48, #2f2460); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #2f2460, #a982ff); }
